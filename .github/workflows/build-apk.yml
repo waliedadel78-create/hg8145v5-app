@@ -21,13 +21,14 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Scaffold Capacitor Android App
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
           npx cap init "HG8145V5 Manager" "com.walid.hg8145v5" --web-dir=www
+          node -e 'const fs = require("fs"); fs.writeFileSync("capacitor.config.json", JSON.stringify({ appId: "com.walid.hg8145v5", appName: "HG8145V5 Manager", webDir: "www", server: { cleartext: true } }, null, 2));'
           npx cap add android
           npx cap sync android
 
